@@ -46,7 +46,18 @@ function _sshkeygenwrapper() {
 }
 alias skeygen='_sshkeygenwrapper $@'
 
-alias brewdump='brew bundle dump --force --file=~/.config/Brewfile'
+function _brewdump() {
+    future="$(brew bundle dump --file=-)"
+    diff -u ~/.config/Brewfile <(echo "${future}") | diff-so-fancy
+
+    if read -q "choice?Do you want to continue? (y/n): "; then
+        echo "Continuing..."
+    else
+        return
+    fi
+    brew bundle dump --force --file=~/.config/Brewfile
+}
+alias brewdump='_brewdump'
 
 function _sha256sum() {
     openssl sha256 $1 | cut -d' ' -f2

@@ -8,3 +8,5 @@ alias vscode='/Applications/Visual\ Studio\ Code.app/Contents/Resources/app/bin/
 # Configure git to use diff-so-fancy for all diff output:
 git config --global core.pager "diff-so-fancy | less --tabs=4 -RF"
 git config --global interactive.diffFilter "diff-so-fancy --patch"
+
+git config --global init.defaultBranch main
