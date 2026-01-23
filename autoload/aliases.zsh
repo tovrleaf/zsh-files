@@ -1,3 +1,11 @@
+# This file has been split into:
+# - aliases-navigation.zsh (file/directory navigation)
+# - aliases-shell.zsh (shell shortcuts and global aliases)  
+# - aliases-tools.zsh (tool shortcuts and utility functions)
+#
+# This file is kept for reference only and is not loaded.
+# Delete this file once you've verified the new structure works.
+
 # List directory contents
 alias ls='echo \>\> $fg_no_bold[green]$(pwd)$reset_color; eza --color=auto'
 

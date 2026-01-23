@@ -1,3 +1,6 @@
+# Purpose: Load zsh plugins and dependencies from homebrew
+# Contains: Syntax highlighting, autosuggestions, history search, powerlevel10k theme
+
 #/!usr/bin/env zsh
 
 # Error helper function
@@ -14,23 +17,28 @@ if type brew &>/dev/null; then
   autoload -Uz compinit
   compinit
 
-  # zsh completions
+  # Syntax highlighting (must be loaded before history-substring-search)
   f="$brew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
   test -f "$f" || err "${f}"
   test -f "$f" && source "${f}"
 
+  # History substring search (up/down arrows search history)
   f="$brew_prefix/share/zsh-history-substring-search/zsh-history-substring-search.zsh"
   test -f "$f" || err "${f}"
   test -f "$f" && source "${f}"
 
+  # Autosuggestions (suggests commands as you type)
   f="$brew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
   test -f "${f}" || err "${f}"
   test -f "${f}" && source "${f}"
-
+  
+  # Powerlevel10k theme
   f="$brew_prefix/share/powerlevel10k/powerlevel10k.zsh-theme"
   test -f "${f}" || err "${f}"
   test -f "${f}" && source "${f}"
 fi
+
+# === USER PLUGINS ===
 
 # scm breeze - sourced in .zshrc for user control, commented to avoid duplication
 # f="$HOME/.config/zsh/deps/scm_breeze/scm_breeze.plugin.zsh"

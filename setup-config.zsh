@@ -1,33 +1,37 @@
-# setup tab completion for commands
+# Purpose: Main zsh configuration entry point
+# Contains: Shell options, plugin initialization, tool integrations (zoxide, fzf)
+
+# === SHELL OPTIONS ===
+
 # compinit is called in setup-deps.zsh to avoid duplication
 # use colors
 autoload -U colors && colors
-# use builtin promts
 autoload -U promptinit && promptinit
 prompt pws
-# use hooks
 autoload -U add-zsh-hook
-# use interactive promt
-setopt prompt_subst
+setopt prompt_subst         # Enable prompt substitution for dynamic prompts
+setopt completealiases      # Complete aliases
+setopt AUTO_CD              # Type directory name to cd into it
 
-setopt completealiases
-
-# why would you type 'cd dir' if you could just type 'dir'?
-setopt AUTO_CD
+# === PLUGIN LOADING ===
 
 source "$(dirname $0)/setup-deps.zsh"
 
-# autoload all autoloadable files: history, aliases, etc
+# Load all configuration modules from autoload/
 for conf ($(dirname $0)/autoload/*.zsh); do
   source $conf
 done
 
+# === PATH CONFIGURATION ===
+
 PATH="/opt/homebrew/bin:${PATH}"
 
-# zoxide is a smarter cd command, inspired by z and autojump.
+# === TOOL INTEGRATIONS ===
+
+# zoxide: smarter cd command (tracks frequently used directories)
 eval "$(zoxide init zsh)"
 
-# bind zsh configs
+# fzf: fuzzy finder integration
 source <(fzf --zsh)
 export FZF_DEFAULT_OPTS=$FZF_DEFAULT_OPTS'
   --color=fg:#d0d0d0,fg+:#d0d0d0,bg:-1,bg+:#262626

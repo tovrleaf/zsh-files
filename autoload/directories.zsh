@@ -1,3 +1,6 @@
+# This file has been merged into aliases-navigation.zsh
+# Delete this file once you've verified the new structure works.
+
 setopt auto_name_dirs
 # push changed dir to changed directries
 setopt auto_pushd
