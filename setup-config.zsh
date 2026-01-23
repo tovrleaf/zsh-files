@@ -1,5 +1,5 @@
 # setup tab completion for commands
-autoload -U compinit && compinit
+# compinit is called in setup-deps.zsh to avoid duplication
 # use colors
 autoload -U colors && colors
 # use builtin promts

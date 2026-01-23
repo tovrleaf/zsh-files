@@ -1,41 +1,40 @@
 #/!usr/bin/env zsh
 
-function {
-
-    local this_dir="$(dirname $0)"
-    function err () {
-      echo "${@} does not exists"
-      echo "Please run ${this_dir}/setup-init.zsh to install dependencies" >&2
-    }
-  
-    if type brew &>/dev/null; then
-      FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
-
-      autoload -Uz compinit
-      compinit
-    fi
-
-    # zsh completions
-    f="$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-    test -f "$f" || err "${f}"
-    test -f "$f" && source "${f}"
-
-    f="$(brew --prefix)/share/zsh-history-substring-search/zsh-history-substring-search.zsh"
-    test -f "$f" || err "${f}"
-    test -f "$f" && source "${f}"
-
-    f="$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-    test -f "${f}" || err "${f}"
-    test -f "${f}" && source "${f}"
-    
-    f="$(brew --prefix)/share/powerlevel10k/powerlevel10k.zsh-theme"
-    test -f "${f}" || err "${f}"
-    test -f "${f}" && source "${f}"
-
-    # scm breeze
-    f="$HOME/.config/zsh/deps/scm_breeze/scm_breeze.plugin.zsh"
-    test -f "${f}" || err "${f}"
-    test -f "${f}" && source "${f}"
-
-    unfunction err
+# Error helper function
+function err () {
+  echo "${@} does not exists"
+  echo "Please run $(dirname $0)/setup-init.zsh to install dependencies" >&2
 }
+
+# Performance: Cache brew --prefix to avoid 5 expensive subprocess calls
+if type brew &>/dev/null; then
+  brew_prefix="$(brew --prefix)"
+  FPATH=$brew_prefix/share/zsh-completions:$FPATH
+
+  autoload -Uz compinit
+  compinit
+
+  # zsh completions
+  f="$brew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+  test -f "$f" || err "${f}"
+  test -f "$f" && source "${f}"
+
+  f="$brew_prefix/share/zsh-history-substring-search/zsh-history-substring-search.zsh"
+  test -f "$f" || err "${f}"
+  test -f "$f" && source "${f}"
+
+  f="$brew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+  test -f "${f}" || err "${f}"
+  test -f "${f}" && source "${f}"
+
+  f="$brew_prefix/share/powerlevel10k/powerlevel10k.zsh-theme"
+  test -f "${f}" || err "${f}"
+  test -f "${f}" && source "${f}"
+fi
+
+# scm breeze - sourced in .zshrc for user control, commented to avoid duplication
+# f="$HOME/.config/zsh/deps/scm_breeze/scm_breeze.plugin.zsh"
+# test -f "${f}" || err "${f}"
+# test -f "${f}" && source "${f}"
+
+unfunction err
