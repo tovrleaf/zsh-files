@@ -28,6 +28,11 @@ PATH="/opt/homebrew/bin:${PATH}"
 
 # === TOOL INTEGRATIONS ===
 
+EDITOR=nvim
+
+# Claude Code: keep its config under ~/.config instead of ~/.claude
+export CLAUDE_CONFIG_DIR="$HOME/.config/claude"
+
 # zoxide: smarter cd command (tracks frequently used directories)
 eval "$(zoxide init zsh)"
 

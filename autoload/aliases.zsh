@@ -1,6 +1,6 @@
 # This file has been split into:
 # - aliases-navigation.zsh (file/directory navigation)
-# - aliases-shell.zsh (shell shortcuts and global aliases)  
+# - aliases-shell.zsh (shell shortcuts and global aliases)
 # - aliases-tools.zsh (tool shortcuts and utility functions)
 #
 # This file is kept for reference only and is not loaded.
@@ -34,7 +34,7 @@ alias -g D='|diff-so-fancy'
 alias sz='source ~/.zshrc'
 alias ez='vim ~/.zshrc'
 alias cdz='cd ~/.zsh'
-alias v='vim'
+alias v='nvim'
 
 eval $(thefuck --alias)
 
