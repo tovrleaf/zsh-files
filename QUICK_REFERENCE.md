@@ -16,7 +16,6 @@
 ### Tool Shortcuts and Utilities
 **File:** `autoload/aliases-tools.zsh`
 - g, v, u, d, cat, week (tool shortcuts)
-- thefuck integration
 - genpassword, skeygen, sha256sum (security)
 - brewdump (brew utilities)
 

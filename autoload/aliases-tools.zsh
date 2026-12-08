@@ -10,10 +10,6 @@ alias d='diff-so-fancy'
 alias cat='ccat'            # Colorized cat
 alias week='date +%V'       # Show week number
 
-# === THEFUCK INTEGRATION ===
-# Corrects previous command mistakes - type 'fuck' after an error
-eval $(thefuck --alias)
-
 # === SECURITY FUNCTIONS ===
 
 # Generate secure random password (64-74 characters with symbols)

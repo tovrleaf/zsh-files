@@ -86,7 +86,6 @@ autoload/
 
 **aliases-tools.zsh** (NEW)
 - Basic tool shortcuts (g, v, u, d, cat, week)
-- thefuck integration
 - Security functions (skeygen, genpassword, sha256sum)
 - Brew utilities (brewdump)
 - Functions kept with related aliases
@@ -142,7 +141,6 @@ After sourcing the new configuration, verify:
 
 ### Tools
 - [ ] Tool shortcuts work (g, v, u, d)
-- [ ] thefuck works
 - [ ] Security functions work (genpassword, skeygen)
 - [ ] Brew functions work (brewdump)
 
