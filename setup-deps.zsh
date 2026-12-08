@@ -31,7 +31,7 @@ if type brew &>/dev/null; then
   f="$brew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
   test -f "${f}" || err "${f}"
   test -f "${f}" && source "${f}"
-  
+
   # Powerlevel10k theme
   f="$brew_prefix/share/powerlevel10k/powerlevel10k.zsh-theme"
   test -f "${f}" || err "${f}"
@@ -39,10 +39,5 @@ if type brew &>/dev/null; then
 fi
 
 # === USER PLUGINS ===
-
-# scm breeze - sourced in .zshrc for user control, commented to avoid duplication
-# f="$HOME/.config/zsh/deps/scm_breeze/scm_breeze.plugin.zsh"
-# test -f "${f}" || err "${f}"
-# test -f "${f}" && source "${f}"
 
 unfunction err

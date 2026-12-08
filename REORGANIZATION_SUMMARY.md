@@ -149,7 +149,7 @@ After sourcing the new configuration, verify:
 - [ ] History substring search works (type partial command, press up arrow)
 - [ ] Autosuggestions work (start typing a previous command)
 - [ ] Powerlevel10k prompt displays correctly
-- [ ] scm_breeze commands work (e.g., `gs`, `ga`)
+- [ ] scmpuff commands work (e.g., `gs`, `ga 1`)
 
 ### Git
 - [ ] Git configs are set correctly (`git config --global --get core.pager`)

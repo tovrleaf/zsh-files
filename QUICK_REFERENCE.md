@@ -48,7 +48,7 @@
 
 ### User Plugins
 **File:** `~/.zshrc`
-- scm_breeze (user-controlled)
+- scmpuff (numbered git status, `gs`; replaced scm_breeze)
 - nvm
 - Kiro CLI integration
 
